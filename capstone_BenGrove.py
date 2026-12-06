@@ -8,7 +8,7 @@ Business Questions:
   2. [Your question 2]
   3. [Your question 3]
 
-AI Disclosure: [What, if anything, you used AI for]
+AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository. 
 """
 
 import pandas as pd
@@ -31,42 +31,33 @@ df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce") # Makes my 
 
 df = df.dropna(subset=["order_date"]) # Deletes the rows with no order date because we don't know when it happened
 
-# Fix unit_price: strip "$" and ",", convert to float
 df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False) # Removes the $ sign
 df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False).astype(float) # Converts unit_price to float
 
-# Exclude returns (negative unit_price)
-# Reason: question focuses on forward sales; returns analyzed separately
-df = df[df["unit_price"] >= 0]
+df = df[df["unit_price"] >= 0] # Keep only positive prices
 
-# Remove impossible values that describe() reveals
-# Reason: a quantity of 9999 is a placeholder someone typed, not a real order
-df = df[df["quantity_sold"] != 9999]
+df = df[df["quantity_sold"] != 9999] # Removed this value because it is most likely a placeholder
 
-# Fill missing quantity_sold with median (low %, aggregate impact minimal)
-df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].median())
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].median()) # Filled in missing quantity_sold with median
 
-# Fix category typos: case and spaces first, then the misspellings
-# that value_counts() shows
-df["product_category"] = df["product_category"].str.strip().str.title()
+df["product_category"] = df["product_category"].str.strip().str.title() # Clean up category names
 df["product_category"] = df["product_category"].replace(
     {"Electronix": "Electronics", "Furnitu Re": "Furniture"}
-)
+) # Fixed typos in categories
 
-# Remove duplicates
-df = df.drop_duplicates()
-print("Clean shape:", df.shape)
+df = df.drop_duplicates() # Got rid of all the duplicates
+print("Clean shape:", df.shape) # Shows the clenaed shape
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
-df["revenue"] = df["unit_price"] * df["quantity_sold"]
-df["month"] = df["order_date"].dt.month
-df["quarter"] = df["order_date"].dt.quarter
+df["revenue"] = df["unit_price"] * df["quantity_sold"] # Added revenue column 
+df["month"] = df["order_date"].dt.month # Added a month column
+df["quarter"] = df["order_date"].dt.quarter # Added a quarter column 
 
 # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
-print("\nDescriptive stats (clean):")
-print(df.describe())
-print("\nRevenue by region:")
-print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+print("\nDescriptive stats (clean):") # Prints a title for the summary of the data
+print(df.describe()) # Shows the stats like avg, min, max, etc.
+print("\nRevenue by region:") # Prints a title for the revenue by region
+print(df.groupby("region")["revenue"].sum().sort_values(ascending=False)) # Sorts revenue by region and displays it
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Do corporate customers place bigger orders than consumers?

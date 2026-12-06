@@ -61,18 +61,18 @@ print(df.groupby("region")["revenue"].sum().sort_values(ascending=False)) # Sort
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Do corporate customers place bigger orders than consumers?
-corporate = df[df["customer_segment"] == "Corporate"]
-consumer = df[df["customer_segment"] == "Consumer"]
-corporate["quantity_sold"].mean()
-consumer["quantity_sold"].mean()
-plt.title("Quantity Sold by Customer Type")
-plt.xlabel("Customer Type")
-plt.ylabel("Quantity Sold")
-plt.bar(["Corporate", "Consumer"], [corporate["quantity_sold"].mean(), consumer["quantity_sold"].mean()])
-plt.tight_layout()
-plt.savefig("quantity_sold_by_customer.png", dpi=150)
-plt.show()
-# On average corporate orders are larger than consumer orders by almost double.
+corporate = df[df["customer_segment"] == "Corporate"] # Gets corporate orders
+consumer = df[df["customer_segment"] == "Consumer"] # Gets consumer orders
+print("Corporate avg. quantity: ", corporate["quantity_sold"].mean()) # Prints corporate avg quantity
+print("Consumer avg. quantity: ", consumer["quantity_sold"].mean()) # Prints consumer avg
+plt.title("Quantity Sold by Customer Type") # Creates the title
+plt.xlabel("Customer Type") # Creates x-axis label
+plt.ylabel("Quantity Sold") # Creates y-axis label
+plt.bar(["Corporate", "Consumer"], [corporate["quantity_sold"].mean(), consumer["quantity_sold"].mean()]) # Plots the bars for the chart
+plt.tight_layout() # Adjusts layout so it is legible
+plt.savefig("quantity_sold_by_customer.png", dpi=150) # Saves the chart
+plt.show() # Shows the chart
+# On average corporate orders are larger than consumer orders by over double.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # [State your question]
@@ -83,5 +83,5 @@ plt.show()
 # [Analysis + chart]
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
-df.to_csv("data/clean_data.csv", index=False)
-print("\nCapstone complete. Clean data saved to data/clean_data.csv")
+df.to_csv("data/clean_data.csv", index=False) # Saves clean data
+print("\nCapstone complete. Clean data saved to data/clean_data.csv") # Prints done message

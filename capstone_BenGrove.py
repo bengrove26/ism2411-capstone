@@ -1,11 +1,11 @@
 """
-ISM2411 Capstone — [Your Dataset] Analysis
+ISM2411 Capstone — Retail Sales Analysis
 Author: Ben Grove
 Date:   12/06/26
 
 Business Questions:
   1. Do corporate customers place bigger orders than consumers?
-  2. [Your question 2]
+  2. Which quarter brings in the most revenue, and is it the same for every category?
   3. [Your question 3]
 
 AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository. 
@@ -75,9 +75,23 @@ plt.show() # Shows the chart
 # On average corporate orders are larger than consumer orders by over double.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# [State your question]
-# [Analysis + chart]
+# Which quarter brings in the most revenue, and is it the same for every category?
+quarter_revenue = df.groupby("quarter")["revenue"].sum() # Sums revenue by quarter
+print("Revenue by quarter:") # Prints title
+print(quarter_revenue) # Shows revenue by quarter
+for category in df["product_category"].dropna().unique(): # Loops through each of the categories
+    one_category = df[df["product_category"] == category] # Takes one category and its orders
+    print("\n" + category) # Prints category name
+    print(one_category.groupby("quarter")["revenue"].sum().sort_values(ascending=False)) # Shows revenue by quarter for this category
 
+plt.bar(["Q1", "Q2", "Q3", "Q4"], quarter_revenue) # PLots a bar for each quarter
+plt.title("Revenue by Quarter") # Creates title
+plt.xlabel("Quarter") # Creates x-axis label
+plt.ylabel("Revenue") # Creates y-axis label
+plt.tight_layout() # Adjusts layout
+plt.savefig("revenue_by_quarter.png", dpi=150) # Saves chart
+plt.show() # Shows the chart
+# Q4 has the most revenue overall nad is the highest for all categories except Sporting Goods and Toys
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # [State your question]
 # [Analysis + chart]

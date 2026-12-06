@@ -8,7 +8,7 @@ Business Questions:
   2. Which quarter brings in the most revenue, and is it the same for every category?
   3. Do weekends have bigger orders than weekdays?
 
-AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository, find business questions, find a mistake in my cleaned data related to the datetime, and help me with the use of seaborn charting.  
+AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository, find a mistake in my cleaned data related to the datetime, and helped with Seaborn syntax.
 """
 
 import pandas as pd

@@ -6,9 +6,9 @@ Date:   12/06/26
 Business Questions:
   1. Do corporate customers place bigger orders than consumers?
   2. Which quarter brings in the most revenue, and is it the same for every category?
-  3. [Your question 3]
+  3. Do weekends have bigger orders than weekdays?
 
-AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository. 
+AI Disclosure: I used AI to help figure out why github commits were not showing up in my repository, find business questions, find a mistake in my cleaned data related to the datetime, and help me with the use of seaborn charting.  
 """
 
 import pandas as pd
@@ -72,7 +72,7 @@ plt.bar(["Corporate", "Consumer"], [corporate["quantity_sold"].mean(), consumer[
 plt.tight_layout() # Adjusts layout so it is legible
 plt.savefig("quantity_sold_by_customer.png", dpi=150) # Saves the chart
 plt.show() # Shows the chart
-# On average corporate orders are larger than consumer orders by over double.
+# On average corporate orders are 5.36 and larger than consumer orders which is 2.56.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Which quarter brings in the most revenue, and is it the same for every category?
@@ -91,10 +91,26 @@ plt.ylabel("Revenue") # Creates y-axis label
 plt.tight_layout() # Adjusts layout
 plt.savefig("revenue_by_quarter.png", dpi=150) # Saves chart
 plt.show() # Shows the chart
-# Q4 has the most revenue overall nad is the highest for all categories except Sporting Goods and Toys
+# Q4 has the most revenue overall at $611,472.80 and is the highest quarterfor all categories except Sporting Goods which is Q2 and Toys which is also Q2.
+
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
-# [State your question]
-# [Analysis + chart]
+# Do weekends have bigger orders than weekdays?
+df["day"] = df["order_date"].dt.dayofweek # Gets day of week
+weekday = df[df["day"] < 5] # Gets orders for Monday-Friday
+weekend = df[df["day"] >= 5] # Gets orders for Saturday and Sunday
+weekday_avg = weekday["quantity_sold"].mean() # Gets weekday avg quantity sold
+weekend_avg = weekend["quantity_sold"].mean() # Gets weekend avg quantity sold
+print("Weekday avg: ", weekday_avg) # Prints weekday avg
+print("Weekend avg: ", weekend_avg) # Prints weekend avg
+
+sns.barplot(x=["Weekday", "Weekend"], y=[weekday_avg, weekend_avg]) # Plots the bars for the Seaborn chart
+plt.title("Average Order Size: Weekday vs Weekend") # Creates the title
+plt.xlabel("Type of Day") # Creates x-axis label
+plt.ylabel("Avg Quantity Sold") # Creates y-axis label
+plt.tight_layout() # Adjusts layout
+plt.savefig("weekday_vs_weekend.png", dpi=150) # Saves the chart
+plt.show() # Shows the chart
+# Weekends have an average order of 3.6 which is slightly higher than weekdays which has an average order of 3.42
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False) # Saves clean data

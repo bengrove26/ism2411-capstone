@@ -27,9 +27,9 @@ print(df.isnull().sum()) # Checks for missing values in each column
 
 df.columns = df.columns.str.lower().str.replace(" ", "_") # Makes the column names lowercase and uses underscores
 
-df = df.dropna(subset=["order_date"]) # Deletes the rows with no order date because we don't know when it happened
-
 df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce") # Makes my dates into datetime 
+
+df = df.dropna(subset=["order_date"]) # Deletes the rows with no order date because we don't know when it happened
 
 # Fix unit_price: strip "$" and ",", convert to float
 df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False) # Removes the $ sign

@@ -25,27 +25,27 @@ print(df.isnull().sum()) # Checks for missing values in each column
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
 
-df.columns = df.columns.str.lower().str.replace(" ", "_") # Makes the column names lowercase and uses underscores
+df.columns = df.columns.str.lower().str.replace(" ", "_") # Makes the column names lowercase and uses underscores so column names are consistent and easy to type
 
-df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce") # Makes my dates into datetime 
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce") # Makes my dates into datetime so I can group sales by quarter and day 
 
 df = df.dropna(subset=["order_date"]) # Deletes the rows with no order date because we don't know when it happened
 
-df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False) # Removes the $ sign
-df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False).astype(float) # Converts unit_price to float
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False) # Removes the $ sign so I can do math with prices to get revenue
+df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False).astype(float) # Converts unit_price to float so I can multiply with quantity
 
-df = df[df["unit_price"] >= 0] # Keep only positive prices
+df = df[df["unit_price"] >= 0] # Keep only positive prices because negative prices are returns, and I'm only looking at sales
 
-df = df[df["quantity_sold"] != 9999] # Removed this value because it is most likely a placeholder
+df = df[df["quantity_sold"] != 9999] # Removed this value because it is most likely a placeholder and 9999 would raise the averages
 
-df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].median()) # Filled in missing quantity_sold with median
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].median()) # Filled in missing quantity_sold with median so it keeps those sales, and the median isn't thrown off by outliers
 
-df["product_category"] = df["product_category"].str.strip().str.title() # Clean up category names
+df["product_category"] = df["product_category"].str.strip().str.title() # Clean up category names so one category isn't counted as two
 df["product_category"] = df["product_category"].replace(
     {"Electronix": "Electronics", "Furnitu Re": "Furniture"}
-) # Fixed typos in categories
+) # Fixed typos in categories so they match correctly
 
-df = df.drop_duplicates() # Got rid of all the duplicates
+df = df.drop_duplicates() # Got rid of all the duplicates so so the same sale isn't counted twice
 print("Clean shape:", df.shape) # Shows the clenaed shape
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────

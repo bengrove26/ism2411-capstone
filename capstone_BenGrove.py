@@ -70,7 +70,7 @@ plt.xlabel("Customer Type") # Creates x-axis label
 plt.ylabel("Quantity Sold") # Creates y-axis label
 plt.bar(["Corporate", "Consumer"], [corporate["quantity_sold"].mean(), consumer["quantity_sold"].mean()]) # Plots the bars for the chart
 plt.tight_layout() # Adjusts layout so it is legible
-plt.savefig("quantity_sold_by_customer.png", dpi=150) # Saves the chart
+plt.savefig("charts/quantity_sold_by_customer.png", dpi=150) # Saves the chart
 plt.show() # Shows the chart
 # On average corporate orders are 5.36 and larger than consumer orders which is 2.56.
 
@@ -89,7 +89,7 @@ plt.title("Revenue by Quarter") # Creates title
 plt.xlabel("Quarter") # Creates x-axis label
 plt.ylabel("Revenue") # Creates y-axis label
 plt.tight_layout() # Adjusts layout
-plt.savefig("revenue_by_quarter.png", dpi=150) # Saves chart
+plt.savefig("charts/revenue_by_quarter.png", dpi=150) # Saves chart
 plt.show() # Shows the chart
 # Q4 has the most revenue overall at $611,472.80 and is the highest quarterfor all categories except Sporting Goods which is Q2 and Toys which is also Q2.
 
@@ -108,7 +108,7 @@ plt.title("Average Order Size: Weekday vs Weekend") # Creates the title
 plt.xlabel("Type of Day") # Creates x-axis label
 plt.ylabel("Avg Quantity Sold") # Creates y-axis label
 plt.tight_layout() # Adjusts layout
-plt.savefig("weekday_vs_weekend.png", dpi=150) # Saves the chart
+plt.savefig("charts/weekday_vs_weekend.png", dpi=150) # Saves the chart
 plt.show() # Shows the chart
 # Weekends have an average order of 3.6 which is slightly higher than weekdays which has an average order of 3.42
 

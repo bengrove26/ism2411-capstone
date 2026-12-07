@@ -67,7 +67,7 @@ print("Corporate avg. quantity: ", corporate["quantity_sold"].mean()) # Prints c
 print("Consumer avg. quantity: ", consumer["quantity_sold"].mean()) # Prints consumer avg
 plt.title("Quantity Sold by Customer Type") # Creates the title
 plt.xlabel("Customer Type") # Creates x-axis label
-plt.ylabel("Quantity Sold") # Creates y-axis label
+plt.ylabel("Average Quantity Sold") # Creates y-axis label
 plt.bar(["Corporate", "Consumer"], [corporate["quantity_sold"].mean(), consumer["quantity_sold"].mean()]) # Plots the bars for the chart
 plt.tight_layout() # Adjusts layout so it is legible
 plt.savefig("charts/quantity_sold_by_customer.png", dpi=150) # Saves the chart
